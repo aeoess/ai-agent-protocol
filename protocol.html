@@ -532,12 +532,13 @@
         </ul>
         <p><code>result_class</code> classifies the producing system's own report of an executed action against the requested intent:</p>
         <ul>
-          <li><code>success</code>: the producer observed the action achieve all of the requested intent.</li>
-          <li><code>partial_success</code>: the producer observed some but not all of the requested intent achieved.</li>
-          <li><code>failure</code>: the producer observed none of the requested intent achieved.</li>
-          <li><code>unknown</code>: the producer cannot classify the result within its observation boundary.</li>
+          <li><code>success</code>: the producer observed that all of the requested intent was achieved.</li>
+          <li><code>partial_success</code>: the producer observed that some but not all of the requested intent was achieved.</li>
+          <li><code>failure</code>: the producer observed that none of the requested intent was achieved.</li>
+          <li><code>unknown</code>: the producer does not have enough evidence within its observation boundary to classify the result. Not observing an effect is not the same as observing that there was none.</li>
         </ul>
-        <p>An action that was denied or never executed is a decision-record outcome, not a receipt <code>result_class</code> value. <code>success</code> means the producer attests it observed success within its boundary, not that the action succeeded in the world. An independent observation of the affected resource is separate evidence.</p>
+        <p>Authorization and execution are separate events. An action can be authorized and then not execute, for example because a later check blocks it. The authorization decision stays as recorded, and evidence that the action did not execute is separate from it. An action that was denied or did not execute has no <code>result_class</code>.</p>
+        <p><code>success</code> means the producer attests that it observed success within its boundary. It does not independently establish that the requested effect occurred. An independent observation of the affected resource is separate evidence.</p>
         <p>Denial is recorded in the decision record, and out-of-scope effects in observed-outcome fields, so outcome classification remains unambiguous. Each part references the next by content hash and none embeds another, so an auditor can request only the layer it needs. Whether an underlying claim was true is referenced from a separate belief layer and is not inlined: these records carry admissibility evidence and do not assert truth. Content-hash links establish which records are cryptographically linked, and a recomputed correlation key establishes agreement on the disclosed correlation inputs. Neither by itself establishes that the content of a decision record produced or selected the action a receipt describes. That relation needs separate evidence. Serialization rides on W3C Verifiable Credentials linked by digest; no new envelope format is required.</p>
       </section>
       
